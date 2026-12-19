@@ -15,7 +15,7 @@ Use Ollama or LM Studio in a Chrome side panel, or connect MCP agents to your ex
 
 Real Browser MCP lets you use AI in the Chrome tabs where you’re already signed in. Ask a local model to help with the page in front of you, or connect a coding agent to the exact browser session where you found a bug.
 
-NEW IN 1.5.0 — LOCAL AI SIDE PANEL
+LOCAL AI SIDE PANEL
 
 Start Ollama or LM Studio on your computer and load a model that supports tool calling. Open the extension, choose Open local AI panel, then select Find models and Test tool calling. You can use the panel without Node.js, an MCP client or a cloud API key.
 
@@ -34,10 +34,17 @@ For MCP mode, install Node.js 20 or newer and configure your client to run npx -
 
 PRIVACY AND CONTROL
 
-The panel sends prompts, recent conversation and visible page information to the local server you select. MCP tool results go to your connected client. Choose trusted servers and clients, since they can forward data to other services. The extension includes no analytics or tracking.
+The panel sends prompts, recent conversation and visible page information to the local server you select. MCP tool results go to your connected client. Choose trusted servers and clients, since they can forward data to other services. The extension keeps up to 200 recent network request records in memory across sites, even when no MCP client is connected. These include full URLs, which can contain sensitive information. A connected MCP client can request these records. The extension includes no analytics.
 
 Open source and setup instructions
 https://github.com/ofershap/real-browser-mcp
+
+## Reviewer test instructions
+
+Open a regular HTTPS page such as https://example.com. Start Ollama or LM Studio locally with a model that supports tool calling. Open the extension popup and choose Open local AI panel. Select Find models, choose the model and run Test tool calling. Ask the panel to summarize the heading and propose clicking the link. Reject the click and verify that the page stays open. No website account is required.
+
+## Privacy policy URL
+https://github.com/ofershap/real-browser-mcp/blob/main/PRIVACY.md
 
 ## Category
 Developer Tools
@@ -69,13 +76,13 @@ Required to execute interaction commands (click, type, scroll, read DOM) in web 
 Required for the browser_evaluate tool which executes JavaScript via Chrome DevTools Protocol. Also supports browser interaction through the Chrome DevTools Protocol.
 
 ### webRequest
-Required to monitor network requests so the AI agent can debug API calls and verify backend responses.
+Lets the MCP client diagnose failed requests by inspecting the last 200 completed requests across accessible sites. Records include URL, method, status, resource type and timestamp. This listener does not read response bodies.
 
 ### storage
 Required to persist the WebSocket port configuration between browser sessions.
 
 ### alarms
-Required to keep the service worker alive (Chrome kills inactive service workers after 30 seconds).
+Periodically checks whether the extension is disconnected from the local MCP server and retries the connection so users can resume browser tasks.
 
 ### host_permissions: <all_urls>
 Required because the AI agent needs to interact with any website the user navigates to, not just specific domains.

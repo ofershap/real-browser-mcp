@@ -5,12 +5,12 @@
 <h1 align="center">real-browser-mcp</h1>
 
 <p align="center">
-  <strong>Agentic browsers give agents a new browser. Coding agents need yours.</strong>
+  <strong>Control your existing Chrome tabs with local AI or an MCP agent.</strong>
 </p>
 
 <p align="center">
-  MCP + Chrome extension for the Chrome you already have open:<br>
-  cookies, SSO, staging sessions, the bug you already reproduced.
+  Run a browser agent with Ollama or LM Studio in the Chrome side panel.<br>
+  Connect Cursor, Claude Code or Codex to the same signed-in browser through MCP.
 </p>
 
 <p align="center">
@@ -38,15 +38,14 @@
 
 ---
 
-Everyone is building "agentic browsers." Most of them hand the agent a **new** browser: headless Chromium, a cloud VM, a clean profile with no cookies.
+## Choose how to control Chrome
 
-That is the wrong tool for the coding loop.
+| Start here | What you need | Try it |
+| --- | --- | --- |
+| [Local AI side panel](#local-ai-side-panel) | Ollama or LM Studio and a local model that supports tool calls | Ask about the active page, scroll, or fill a search field with your approval. |
+| [MCP quick start](#quick-start) | Node.js 20+ and an MCP client such as Cursor, Claude Code or Codex | Verify a fix behind SSO, inspect console output or capture a screenshot. |
 
-You ship a fix. The agent says "done, please verify."
-You already have Chrome open on staging, past SSO, on the exact page that breaks.
-The agent wrote the code. It could verify it there. It just cannot see that browser.
-
-**real-browser-mcp** is the bridge: a local MCP server plus a Chrome extension over localhost WebSocket. Your agent talks MCP. Your real Chrome executes. Sessions stay on your machine.
+Both modes work in your existing Chrome profile. You can keep the tab where you reproduced a bug or signed in to a dashboard.
 
 This is not Playwright with a fresh profile. Not a hosted agent browser. Not CDP remote-debugging bolted onto your default Chrome profile (Chrome 136+ blocks that path for good security reasons).
 
@@ -56,9 +55,16 @@ This is not Playwright with a fresh profile. Not a hosted agent browser. Not CDP
 
 ---
 
-## Local AI side panel (source preview)
+## Local AI side panel
 
-Use **Ollama** or **LM Studio** with your existing signed-in Chrome tab. Load the unpacked extension from this repo, choose **Open local AI panel**, then find a model and test tool calling. This mode works without Node or an MCP client. [Setup, permissions and a first task](extension/LOCAL_AI.md).
+**Extension 1.5.0+** · Chrome 116+ · No Node.js or MCP client required.
+
+1. Start **Ollama** (port 11434) or **LM Studio** (port 1234) and load a local model with tool calling enabled.
+2. Open a website and click **Real Browser MCP → Open local AI panel**. If the store still offers an older version, [load the extension from source](extension/LOCAL_AI.md).
+3. Choose your provider, click **Find models**, select your model and click **Test tool calling**.
+4. Try “Read the visible headings, scroll down one screen and summarize what changed.”
+
+Review every proposed click and text replacement. The panel sends visible content to your selected server. Use **Stop** to cancel future steps. [Setup, limits and privacy](extension/LOCAL_AI.md).
 
 ## Quick Start
 
@@ -312,7 +318,7 @@ npm test
 
 ### Is this an agentic browser?
 
-No. An agentic browser usually means the agent owns a new browser (local headless or cloud). real-browser-mcp connects an MCP agent to **your existing Chrome**. Same profile, same tabs, same logins.
+The Chrome extension includes a local browser agent for Ollama and LM Studio. MCP mode lets an external agent operate the browser. Both use the Chrome session you already have open.
 
 ### Is the Chrome extension required?
 

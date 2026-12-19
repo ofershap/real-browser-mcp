@@ -13,65 +13,31 @@ Use Ollama or LM Studio in a Chrome side panel, or connect MCP agents to your ex
 
 ## Description (16,000 chars max)
 
-For standalone mode, start Ollama or LM Studio and select Open local AI panel. Review clicks and typing before they run.
+Real Browser MCP lets you use AI in the Chrome tabs where you’re already signed in. Ask a local model to help with the page in front of you, or connect a coding agent to the exact browser session where you found a bug.
 
-MCP mode works with Claude Code, Codex, Cursor, Antigravity, Windsurf, and other MCP clients.
+NEW IN 1.5.0 — LOCAL AI SIDE PANEL
 
-Agentic browsers usually give your AI a new browser. Coding agents need yours: the Chrome window already open with SSO, cookies, and the bug you just reproduced.
+Start Ollama or LM Studio on your computer and load a model that supports tool calling. Open the extension, choose Open local AI panel, then select Find models and Test tool calling. You can use the panel without Node.js, an MCP client or a cloud API key.
 
-Your agent writes code all day, then says "please verify." You switch to Chrome, log in, click around, find the issue, switch back. Repeat.
+Try asking the panel to:
+• Summarize the visible text on a dashboard.
+• Scroll down and compare the next section.
+• Fill a search field and stop before submitting.
 
-Real Browser MCP stops that loop. It is a Chrome extension plus a local MCP server that connects your AI coding agent to the browser you already use. Not a headless copy. Not a fresh Playwright instance. The one with your sessions and logins already there.
+You review each proposed click and text replacement. Scrolling and waiting happen automatically. Stop cancels future steps. Switching tabs or moving to another site interrupts the task. The panel works on the current page’s main document.
 
-Chrome 136+ also blocks remote debugging on the default profile, which is why CDP attach often cannot reach everyday logged-in Chrome. This extension bridges your real profile over localhost instead.
+CONNECT A CODING AGENT WITH MCP
 
-HOW IT WORKS
+Use Cursor, Claude Code, Codex or another MCP client to verify a change behind SSO, inspect a console error, or take a screenshot. MCP tools also support navigation, tab management, network inspection and JavaScript execution.
 
-1. Install this extension
-2. Add the MCP server to your AI editor (Cursor, Claude Code, Codex, Windsurf, or any MCP client)
-3. Open the extension popup and wait for green (connected)
-4. Your agent can see and control that Chrome session
+For MCP mode, install Node.js 20 or newer and configure your client to run npx -y real-browser-mcp. Open the extension popup to check the connection. The local panel’s approval prompts apply only to panel tasks. Configure MCP approvals in your client.
 
-WHAT YOUR AGENT CAN DO
+PRIVACY AND CONTROL
 
-- Take accessibility snapshots of any page (structured data, not just screenshots)
-- Click buttons, fill forms, select dropdowns
-- Navigate to URLs and manage tabs
-- Take screenshots for visual checks
-- Read page text
-- Run JavaScript when needed
-- Handle alert, confirm, and prompt dialogs
-- Monitor console messages and network requests
-- Wait for elements to appear
+The panel sends prompts, recent conversation and visible page information to the local server you select. MCP tool results go to your connected client. Choose trusted servers and clients, since they can forward data to other services. The extension includes no analytics or tracking.
 
-WHY NOT PLAYWRIGHT MCP OR A CLOUD AGENTIC BROWSER?
-
-Playwright launches a blank browser. No cookies, no sessions, no logins. Behind auth or corporate SSO, you replay login every time.
-
-Cloud agentic browsers run on someone else's machine. Separate login. Not your local IDE loop.
-
-Real Browser MCP uses the Chrome you are already logged into.
-
-USE CASES
-
-- Verify UI changes after code edits
-- Test authenticated flows without logging in again
-- Fill out forms and submit them
-- Debug layout issues by reading the page structure
-- Check production after deploy
-- Run QA steps without leaving your editor
-
-PRIVACY
-
-- The extension connects to a loopback MCP server or a local inference server. Choose a trusted local model and review your MCP client settings.
-- No analytics, no tracking, no cloud control plane
-- Fully open source: https://github.com/ofershap/real-browser-mcp
-
-REQUIREMENTS
-
-- An MCP-compatible AI editor (Cursor, Claude Code, Codex, Windsurf, Cline, etc.)
-- Node.js 18+
-- Run: npx real-browser-mcp
+Open source and setup instructions
+https://github.com/ofershap/real-browser-mcp
 
 ## Category
 Developer Tools
@@ -80,9 +46,12 @@ Developer Tools
 English
 
 ## Single purpose description
-Connects AI coding agents (MCP) to the user's real logged-in Chrome for live interaction and UI verification. Not a headless or cloud browser.
+Helps users inspect and interact with their existing Chrome tabs through a local AI side panel or a connected MCP agent.
 
 ## Permissions justification
+
+### tabGroups
+Organizes tabs used by the MCP agent so users can identify its work.
 
 ### tabs
 Required to list, create, close, and focus browser tabs so the AI agent can navigate between pages.
@@ -97,7 +66,7 @@ Required to interact with the currently active tab: snapshots, clicks, reading p
 Required to execute interaction commands (click, type, scroll, read DOM) in web pages via chrome.scripting.executeScript.
 
 ### debugger
-Required for the browser_evaluate tool which executes JavaScript via Chrome DevTools Protocol. Only attached temporarily during evaluation calls.
+Required for the browser_evaluate tool which executes JavaScript via Chrome DevTools Protocol. Also supports browser interaction through the Chrome DevTools Protocol.
 
 ### webRequest
 Required to monitor network requests so the AI agent can debug API calls and verify backend responses.

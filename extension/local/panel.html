@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <title>Real Browser · Local AI</title>
+  <link rel="stylesheet" href="panel.css" />
+  <header><strong>Real Browser</strong><small>LOCAL AI</small></header>
+  <details open>
+    <summary>Model settings</summary>
+    <fieldset id="settings">
+      <div class="row">
+        <label
+          >Provider<select id="kind">
+            <option value="ollama">Ollama</option>
+            <option value="lmstudio">LM Studio</option>
+          </select></label
+        >
+        <label>Local port<input id="port" type="number" min="1" max="65535" value="11434" /></label>
+      </div>
+      <button id="connect">Find models</button>
+      <label>Model<select id="model"></select></label>
+      <label id="thinking"
+        ><input id="fast" type="checkbox" checked /> Disable Ollama thinking</label
+      >
+      <button id="test" disabled>Test tool calling</button>
+    </fieldset>
+  </details>
+  <div id="status" role="status">Start your local server and find models.</div>
+  <main id="log" role="log"></main>
+  <footer>
+    <div id="approval" hidden>
+      <strong>Review this action</strong>
+      <p id="description"></p>
+      <div class="row">
+        <button id="deny">Decline</button><button id="allow">Allow once</button>
+      </div>
+    </div>
+    <div id="site"></div>
+    <p>
+      Run shares visible page text and controls with the selected server. Use a local model you
+      trust.
+    </p>
+    <textarea
+      id="task"
+      dir="auto"
+      rows="3"
+      maxlength="4000"
+      placeholder="What should I do on this tab?"
+      aria-label="Task"
+    ></textarea>
+    <div class="row">
+      <button id="clear">Clear</button><button id="stop" hidden>Stop</button
+      ><button id="run" disabled>Run on this tab</button>
+    </div>
+  </footer>
+  <script type="module" src="panel.js"></script>
+</html>

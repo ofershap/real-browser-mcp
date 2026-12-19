@@ -77,3 +77,14 @@ portInput.addEventListener('input', () => {
     });
   }, 600);
 });
+
+const local = document.getElementById('local');
+if (!chrome.sidePanel?.open) {
+  local.hidden = true;
+} else {
+  chrome.windows.getCurrent().then(({ id }) => {
+    local.onclick = () => chrome.sidePanel.open({ windowId: id })
+      .then(() => window.close())
+      .catch(error => { local.textContent = error.message; });
+  });
+}

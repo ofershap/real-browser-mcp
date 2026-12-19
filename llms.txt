@@ -2,6 +2,7 @@
 
 > Local MCP server + Chrome extension that connects AI coding agents to the user's real Chrome: existing tabs, cookies, SSO, and logins. Not a headless browser. Not a cloud agentic browser.
 
+- Source preview: Standalone Chrome side panel for Ollama and LM Studio. See https://github.com/ofershap/real-browser-mcp/blob/main/extension/LOCAL_AI.md
 - Homepage: https://github.com/ofershap/real-browser-mcp
 - npm: https://www.npmjs.com/package/real-browser-mcp
 - Chrome Web Store extension: https://chromewebstore.google.com/detail/real-browser-mcp/fkkimpklpgedomcheiojngaaaicmaidi

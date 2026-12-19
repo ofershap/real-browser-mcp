@@ -9,11 +9,13 @@ Paste Summary + Description into the Chrome Web Store developer dashboard. The p
 Real Browser MCP
 
 ## Summary (132 chars max)
-Connect Cursor, Claude Code, Codex & more to your real logged-in Chrome. Not headless. Not a cloud agentic browser.
+Use Ollama or LM Studio in a Chrome side panel, or connect MCP agents to your existing tabs and signed-in sites.
 
 ## Description (16,000 chars max)
 
-Works with Claude Code, Codex, Cursor, Antigravity, Windsurf, and other MCP clients.
+For standalone mode, start Ollama or LM Studio and select Open local AI panel. Review clicks and typing before they run.
+
+MCP mode works with Claude Code, Codex, Cursor, Antigravity, Windsurf, and other MCP clients.
 
 Agentic browsers usually give your AI a new browser. Coding agents need yours: the Chrome window already open with SSO, cookies, and the bug you just reproduced.
 
@@ -61,7 +63,7 @@ USE CASES
 
 PRIVACY
 
-- Everything stays local. The extension talks to a localhost MCP server on your machine
+- The extension connects to a loopback MCP server or a local inference server. Choose a trusted local model and review your MCP client settings.
 - No analytics, no tracking, no cloud control plane
 - Fully open source: https://github.com/ofershap/real-browser-mcp
 
@@ -84,6 +86,9 @@ Connects AI coding agents (MCP) to the user's real logged-in Chrome for live int
 
 ### tabs
 Required to list, create, close, and focus browser tabs so the AI agent can navigate between pages.
+
+### sidePanel
+Displays the optional local chat and action approvals beside the authorized tab.
 
 ### activeTab
 Required to interact with the currently active tab: snapshots, clicks, reading page content.

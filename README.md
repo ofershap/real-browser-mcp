@@ -56,9 +56,13 @@ This is not Playwright with a fresh profile. Not a hosted agent browser. Not CDP
 
 ---
 
+## Local AI side panel (source preview)
+
+Use **Ollama** or **LM Studio** with your existing signed-in Chrome tab. Load the unpacked extension from this repo, choose **Open local AI panel**, then find a model and test tool calling. This mode works without Node or an MCP client. [Setup, permissions and a first task](extension/LOCAL_AI.md).
+
 ## Quick Start
 
-Two parts:
+MCP mode has two parts:
 
 - **MCP server** - runs on your machine, talks to your AI agent (Cursor, Claude Code, VS Code, …)
 - **Chrome extension** - runs inside your real Chrome and executes the tools
@@ -262,7 +266,7 @@ Update the port in each extension popup to match.
 <details>
 <summary><strong>Architecture</strong></summary>
 
-Everything stays on your machine. The extension connects to the MCP server via WebSocket on localhost. No cloud, no proxy, nothing leaves your browser.
+MCP uses a localhost WebSocket. Standalone mode sends observations to a loopback inference server. Your client or model server determines downstream data handling.
 
 ```
 real-browser-mcp/
@@ -341,7 +345,7 @@ The server and extension talk over WebSocket on localhost only; nothing is sent 
 <details>
 <summary>Does it send data anywhere?</summary>
 
-No. The MCP server and extension talk over WebSocket on localhost. Nothing leaves your machine. There is no analytics, no telemetry, and no cloud component. [Privacy policy.](PRIVACY.md)
+The extension uses loopback connections and includes no analytics. External MCP clients or model servers can forward data to other services. [Privacy policy.](PRIVACY.md)
 
 </details>
 

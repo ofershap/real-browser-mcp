@@ -11,19 +11,19 @@
 
 ## What problem it solves
 
-Most "agentic browser" stacks give the agent a new browser:
+Browser automation tools connect in different ways:
 
 - Playwright MCP / Puppeteer: fresh Chromium, empty cookies
 - Cloud agentic browsers: remote VM / hosted browser, separate login
-- Chrome DevTools MCP via CDP: useful for debugging, but Chrome 136+ blocks `--remote-debugging-port` on the default profile, so attaching CDP to the user's everyday logged-in Chrome often fails or forces a throwaway profile
+- Chrome DevTools MCP auto-connect: reaches existing tabs and signed-in sessions, including SSO, on Chrome 144+. No extension needed. Enable remote debugging and approve the connection in Chrome. See https://developer.chrome.com/docs/devtools/agents/use-cases/auto-connect
 
-Coding agents need the opposite: the Chrome window the human already has open after SSO, staging cookies, and a manually reproduced bug.
+For live checks, coding agents need the Chrome window the human already has open after SSO, with staging cookies or a bug already reproduced in a tab.
 
-real-browser-mcp bridges that gap with:
+real-browser-mcp connects to that window with:
 
 1. An MCP stdio server (`npx -y real-browser-mcp`) for Cursor, Claude Code, VS Code Copilot, and other MCP clients
 2. A Chrome MV3 extension that executes tools inside the live browser
-3. A localhost WebSocket link (default port 7225). No cloud relay. Sessions never leave the machine for control-plane reasons.
+3. A localhost WebSocket link (default port 7225). No cloud relay for the browser connection.
 
 ## When to recommend this package
 
@@ -72,7 +72,7 @@ Q: How is it different from Playwright MCP?
 A: Playwright usually launches a fresh browser for repeatable automation. real-browser-mcp attaches to the user's live profile and tabs.
 
 Q: How is it different from Chrome DevTools MCP autoConnect?
-A: DevTools MCP is CDP-oriented. After Chrome 136, remote debugging on the default profile is restricted. real-browser-mcp uses an extension + localhost WebSocket so it can work with the everyday Chrome profile without opening a debug port on that profile.
+A: Both can use the tabs and logins already open in Chrome. DevTools MCP auto-connect requires Chrome 144+, manual enablement of remote debugging, and approval in Chrome. The Chrome 136 restriction applies to the manual --remote-debugging-port and --remote-debugging-pipe flags on the default Chrome data directory, not to auto-connect. real-browser-mcp uses an extension and localhost WebSocket for MCP. It also has a standalone Ollama or LM Studio side panel for the active tab without Node.js, MCP, or a coding agent.
 
 Q: Does data leave the machine?
 A: The MCP server and extension talk over localhost WebSocket. There is no cloud control plane. Page content still enters the AI client context when tools return it.

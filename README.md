@@ -47,7 +47,7 @@
 
 Both modes work in your existing Chrome profile. You can keep the tab where you reproduced a bug or signed in to a dashboard.
 
-This is not Playwright with a fresh profile. Not a hosted agent browser. Not CDP remote-debugging bolted onto your default Chrome profile (Chrome 136+ blocks that path for good security reasons).
+This is not Playwright with a fresh profile. Not a hosted agent browser. MCP mode connects through the extension over localhost without asking you to enable Chrome remote debugging.
 
 <p align="center">
   <img src="assets/preview.png" alt="Real Browser MCP" width="100%" />
@@ -138,14 +138,14 @@ Spec and tooling: [agent-plugins.org](https://agent-plugins.org).
 
 ## Why this exists (the agentic browser gap)
 
-| Stack | What the agent gets | Where it fails for coding agents |
+| Stack | What the agent gets | Trade-off for coding agents |
 |---|---|---|
 | Playwright MCP / Puppeteer | New browser, clean state | No SSO cookies, no "the tab I already opened" |
 | Cloud agentic browsers | Remote browser / VM | Separate login, not your IDE-local Chrome |
-| Chrome DevTools MCP (CDP / autoConnect) | DevTools-oriented attach | Chrome 136+ refuses `--remote-debugging-port` on the **default** profile, so everyday logged-in Chrome is hard to attach without a throwaway profile |
+| Chrome DevTools MCP | [Auto-connect](https://developer.chrome.com/docs/devtools/agents/use-cases/auto-connect) to open tabs and signed-in sessions | Chrome 144+, enable remote debugging and approve the connection in Chrome. No extension needed. |
 | **Real Browser MCP** | **Your** Chrome via MV3 extension + localhost MCP | Not for CI parallel clean runs (use Playwright there) |
 
-If you want repeatable automation in CI, use Playwright. If you want the agent inside the browser you already authenticated, use this.
+If you want repeatable automation in CI, use Playwright. If you want local AI in a side panel on your current tab, use this.
 
 ---
 
@@ -153,11 +153,11 @@ If you want repeatable automation in CI, use Playwright. If you want the agent i
 
 | | Real Browser MCP | Playwright MCP | Chrome DevTools MCP | Cloud agentic browser |
 |---|---|---|---|---|
-| Browser | Your real Chrome | Launches new Chromium (usually) | Attach via CDP | Hosted / remote |
-| Cookies / SSO already there | Yes | No (inject or replay) | Fragile on default profile after Chrome 136 | Separate session |
-| Connection model | Extension ↔ localhost WebSocket | Playwright driver | Remote debugging / autoConnect | Vendor cloud |
-| Best fit | Live verify in IDE | CI + repeatable runs | Performance / DevTools debugging | Unattended remote browse |
-| Leaves your machine? | No control plane | Local (unless you add cloud) | Local | Yes |
+| Browser | Your real Chrome | Launches new Chromium (usually) | Your running Chrome with auto-connect | Hosted / remote |
+| Cookies / SSO already there | Yes | No (inject or replay) | Yes, with auto-connect | Separate session |
+| Connection model | Extension ↔ localhost WebSocket (MCP mode) | Playwright driver | Chrome 144+ auto-connect: enable remote debugging and approve in Chrome | Vendor cloud |
+| Best fit | Local AI side panel or live verification in your IDE | CI + repeatable runs | Live verification or DevTools debugging | Unattended remote browse |
+| Browser control path | Local | Local (unless you add cloud) | Local in auto-connect mode | Remote |
 
 ---
 
@@ -334,7 +334,9 @@ Those stacks are built around a browser the automation tool launches (great for 
 
 ### How is this different from Chrome DevTools MCP?
 
-Chrome DevTools MCP is excellent for DevTools-style debugging and can attach via CDP / autoConnect. After Chrome 136, remote debugging on the **default** user profile is blocked, which is exactly the profile that holds your real logins. Real Browser MCP uses an extension bridge over localhost WebSocket instead of opening a debug port on that profile.
+Both can reach the Chrome tabs and signed-in sessions you already have open. [Chrome DevTools MCP auto-connect](https://developer.chrome.com/docs/devtools/agents/use-cases/auto-connect) works on Chrome 144+ without an extension: enable remote debugging and approve the connection in Chrome. The [Chrome 136 restriction](https://developer.chrome.com/blog/remote-debugging-port) applies to the manual `--remote-debugging-port` and `--remote-debugging-pipe` flags on the default Chrome data directory, not to auto-connect.
+
+Real Browser MCP uses an extension bridge over localhost WebSocket in MCP mode. Its standalone side panel runs Ollama or LM Studio on the active tab without Node.js, an MCP client, or a coding agent.
 
 ### Why not a cloud agentic browser?
 

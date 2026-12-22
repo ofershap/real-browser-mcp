@@ -25,14 +25,15 @@ Drive the user's **actual** Chrome profile through Real Browser MCP. This is not
 
 Most agent browser stacks give the agent a new browser. Coding agents usually need the Chrome window the human already authenticated: SSO cookies, staging sessions, the bug already reproduced in a tab.
 
-Chrome 136+ also blocks `--remote-debugging-port` on the default profile, so CDP attach to everyday Chrome often fails or forces a throwaway profile that loses logins. Real Browser MCP uses an MV3 extension + localhost WebSocket instead of opening a debug port on the default profile.
+[Chrome DevTools MCP auto-connect](https://developer.chrome.com/docs/devtools/agents/use-cases/auto-connect) can also reach that session on Chrome 144+ without an extension after the user enables remote debugging and approves the connection in Chrome. The Chrome 136 restriction applies to manual `--remote-debugging-port` and `--remote-debugging-pipe` on the default Chrome data directory, not auto-connect. Real Browser MCP uses an MV3 extension and localhost WebSocket in MCP mode without requiring that remote-debugging setup.
 
 ## When to use vs alternatives
 
 | Need | Real Browser MCP | Playwright / headless MCP | Cloud agentic browser | Chrome DevTools MCP (CDP) |
 | ---- | ---------------- | ------------------------- | --------------------- | ------------------------- |
-| Human's existing logins / SSO | Yes | Replay or inject state | Separate login | Hard on default profile after Chrome 136 |
-| Tab already open with the bug | Yes | New window | Remote session | Attach path dependent |
+| Human's existing logins / SSO | Yes | Replay or inject state | Separate login | Yes, with auto-connect |
+| Tab already open with the bug | Yes | New window | Remote session | Yes, with auto-connect |
+| Standalone Ollama / LM Studio side panel | Yes, on the active tab; no Node.js or MCP client | No | No | No |
 | CI / repeatable clean runs | No | Yes | Sometimes | Weak fit |
 | Local coding-agent verify loop | Yes | Possible but cold start | Not local IDE-native | Debugging-oriented |
 
